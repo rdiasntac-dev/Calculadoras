@@ -59,7 +59,7 @@
   <div class="cartao">
     <label for="preco">Preço do tênis (R$)</label>
     <p class="hint">O preço que você pagou ou vai pagar.</p>
-    <input type="number" id="preco" min="0" step="1" value="445" inputmode="decimal">
+    <input type="number" id="preco" min="0" step="1" value="334.8" inputmode="decimal">
 
     <label for="kmMes">Quantos km você corre por mês?</label>
     <p class="hint">3 corridas de 5 km por semana dá cerca de 60 km por mês.</p>
@@ -76,7 +76,7 @@
 
   <div class="cartao resultado">
     <div class="rotulo">Custo por km</div>
-    <div class="grande" id="custoKm">R$ 0,89</div>
+    <div class="grande" id="custoKm">R$ 0,67</div>
     <div class="detalhes" id="detalhes"></div>
   </div>
 
@@ -87,7 +87,7 @@
       <tbody id="comparacao"></tbody>
     </table>
     <p class="frase">Tênis caro não corre por você. Corre quem treina.</p>
-    <p class="hint" style="text-align:center">A diferença entre um tênis de R$ 1.000 e um de R$ 445, em 500 km, é de pouco mais de R$ 1 por km — menos que um café por corrida.</p>
+    <p class="hint" style="text-align:center">A diferença entre um tênis de R$ 1.000 e um de R$ 334,80, em 500 km, é de pouco mais de R$ 1 por km — menos que um café por corrida.</p>
     <a class="cta" id="botaoLink" href="#" target="_blank" rel="noopener">Ver o Duramo Speed 2 (tamanho 41)</a>
   </div>
 
@@ -97,7 +97,7 @@
 <script>
   // COLE AQUI o seu link de afiliado do Mercado Livre (Duramo Speed 2, tamanho 41).
   // Enquanto estiver vazio, o botão de compra fica escondido.
-  var LINK_AFILIADO = "";
+  var LINK_AFILIADO = "https://meli.la/1GZAudy";
 
   var precoEl = document.getElementById('preco');
   var kmMesEl = document.getElementById('kmMes');
@@ -130,7 +130,7 @@
 
     var itens = [
       ['Básico (ex.: ~R$ 300)', 300],
-      ['Duramo Speed 2 (o do vídeo)', 445],
+      ['Duramo Speed 2 (o do vídeo)', 334.8],
       ['Caro (R$ 1.000)', 1000]
     ];
     var html = '';
