@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora: quanto custa seu tênis por km?</title>
+<meta name="description" content="Descubra o custo real do seu tênis de corrida por quilômetro e compare com tênis mais baratos. Tênis caro não corre por você.">
+<style>
+  :root{
+    --fundo:#0f1419; --cartao:#1a222b; --texto:#eef2f5; --suave:#9fb0be;
+    --destaque:#ffb020; --verde:#2ecc71; --linha:#2c3844;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--fundo); color:var(--texto); line-height:1.5;
+    padding:20px 16px 48px;
+  }
+  main{max-width:560px; margin:0 auto}
+  h1{font-size:1.5rem; line-height:1.25; margin:8px 0 6px}
+  .sub{color:var(--suave); margin:0 0 24px; font-size:.98rem}
+  .cartao{background:var(--cartao); border:1px solid var(--linha); border-radius:14px; padding:18px; margin-bottom:16px}
+  label{display:block; font-weight:600; margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  .hint{color:var(--suave); font-size:.85rem; margin:0 0 8px}
+  input[type=number], select{
+    width:100%; padding:12px; font-size:1.05rem; border-radius:10px;
+    border:1px solid var(--linha); background:#0d1218; color:var(--texto);
+  }
+  input[type=range]{width:100%; accent-color:var(--destaque)}
+  .opcoes{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+  .opcoes button{
+    flex:1; min-width:96px; padding:10px 6px; border-radius:10px; cursor:pointer;
+    border:1px solid var(--linha); background:#0d1218; color:var(--texto); font-size:.92rem;
+  }
+  .opcoes button.ativo{background:var(--destaque); color:#141414; font-weight:700; border-color:var(--destaque)}
+  .resultado{text-align:center}
+  .resultado .grande{font-size:2.2rem; font-weight:800; color:var(--verde); margin:4px 0 2px}
+  .resultado .rotulo{color:var(--suave); font-size:.9rem}
+  .detalhes{margin-top:14px; font-size:.95rem; color:var(--suave)}
+  .detalhes strong{color:var(--texto)}
+  table{width:100%; border-collapse:collapse; margin-top:10px; font-size:.95rem}
+  th,td{padding:8px 6px; border-bottom:1px solid var(--linha); text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--suave); font-weight:600; font-size:.85rem}
+  .frase{font-size:1.08rem; font-weight:700; text-align:center; margin:18px 4px 4px}
+  .cta{
+    display:none; text-align:center; margin-top:16px; background:var(--destaque); color:#141414;
+    font-weight:800; text-decoration:none; padding:14px; border-radius:12px; font-size:1.02rem;
+  }
+  footer{color:var(--suave); font-size:.8rem; text-align:center; margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Quanto custa seu tênis por km?</h1>
+  <p class="sub">Preço alto na etiqueta não é preço alto no bolso. O que importa é quanto cada quilômetro custa.</p>
+
+  <div class="cartao">
+    <label for="preco">Preço do tênis (R$)</label>
+    <p class="hint">O preço que você pagou ou vai pagar.</p>
+    <input type="number" id="preco" min="0" step="1" value="445" inputmode="decimal">
+
+    <label for="kmMes">Quantos km você corre por mês?</label>
+    <p class="hint">3 corridas de 5 km por semana dá cerca de 60 km por mês.</p>
+    <input type="number" id="kmMes" min="1" step="1" value="60" inputmode="numeric">
+
+    <label>Vida útil do tênis (km rodados)</label>
+    <p class="hint">Tênis de corrida costumam durar entre 300 e 800 km.</p>
+    <div class="opcoes" id="vidaUtil">
+      <button type="button" data-km="300">300 km</button>
+      <button type="button" data-km="500" class="ativo">500 km</button>
+      <button type="button" data-km="800">800 km</button>
+    </div>
+  </div>
+
+  <div class="cartao resultado">
+    <div class="rotulo">Custo por km</div>
+    <div class="grande" id="custoKm">R$ 0,89</div>
+    <div class="detalhes" id="detalhes"></div>
+  </div>
+
+  <div class="cartao">
+    <strong>Comparando na mesma vida útil</strong>
+    <table>
+      <thead><tr><th>Tênis</th><th>Preço</th><th>Por km</th></tr></thead>
+      <tbody id="comparacao"></tbody>
+    </table>
+    <p class="frase">Tênis caro não corre por você. Corre quem treina.</p>
+    <p class="hint" style="text-align:center">A diferença entre um tênis de R$ 1.000 e um de R$ 445, em 500 km, é de pouco mais de R$ 1 por km — menos que um café por corrida.</p>
+    <a class="cta" id="botaoLink" href="#" target="_blank" rel="noopener">Ver o Duramo Speed 2 (tamanho 41)</a>
+  </div>
+
+  <footer>Calculado pelo @correr.dias</footer>
+</main>
+
+<script>
+  // COLE AQUI o seu link de afiliado do Mercado Livre (Duramo Speed 2, tamanho 41).
+  // Enquanto estiver vazio, o botão de compra fica escondido.
+  var LINK_AFILIADO = "";
+
+  var precoEl = document.getElementById('preco');
+  var kmMesEl = document.getElementById('kmMes');
+  var vidaKm = 500;
+  var botoes = document.querySelectorAll('#vidaUtil button');
+
+  botoes.forEach(function(b){
+    b.addEventListener('click', function(){
+      botoes.forEach(function(x){ x.classList.remove('ativo'); });
+      b.classList.add('ativo');
+      vidaKm = parseInt(b.getAttribute('data-km'), 10);
+      calcular();
+    });
+  });
+
+  function moeda(v){
+    return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+  }
+
+  function calcular(){
+    var preco = parseFloat(precoEl.value) || 0;
+    var kmMes = parseFloat(kmMesEl.value) || 0;
+    var custoKm = vidaKm > 0 ? preco / vidaKm : 0;
+    var meses = kmMes > 0 ? vidaKm / kmMes : 0;
+
+    document.getElementById('custoKm').textContent = moeda(custoKm);
+    document.getElementById('detalhes').innerHTML =
+      'Uma corrida de <strong>5 km</strong> custa <strong>' + moeda(custoKm * 5) + '</strong> nesse tênis.<br>' +
+      'Com <strong>' + kmMes + ' km/mês</strong>, ele dura cerca de <strong>' + meses.toFixed(1).replace('.', ',') + ' meses</strong>.';
+
+    var itens = [
+      ['Básico (ex.: ~R$ 300)', 300],
+      ['Duramo Speed 2 (o do vídeo)', 445],
+      ['Caro (R$ 1.000)', 1000]
+    ];
+    var html = '';
+    itens.forEach(function(item){
+      html += '<tr><td>' + item[0] + '</td><td>' + moeda(item[1]) + '</td><td>' + moeda(item[1] / vidaKm) + '/km</td></tr>';
+    });
+    document.getElementById('comparacao').innerHTML = html;
+  }
+
+  if (LINK_AFILIADO) {
+    var botao = document.getElementById('botaoLink');
+    botao.href = LINK_AFILIADO;
+    botao.style.display = 'block';
+  }
+
+  precoEl.addEventListener('input', calcular);
+  kmMesEl.addEventListener('input', calcular);
+  calcular();
+</script>
+</body>
+</html>
